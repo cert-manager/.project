@@ -1,57 +1,133 @@
 # .project metadata for cert-manager
 # Documentation: https://github.com/cncf/automation/tree/main/utilities/dot-project
 
-# TODO: Set identity_type under legal (has_dco, has_cla)
-# TODO: Add adopters list (ADOPTERS.md)
-# TODO: Add package_managers if distributed via registries
-
 schema_version: "1.0.0"
 slug: "cert-manager"
 name: "cert-manager"
 description: "Automatically provision and manage TLS certificates in Kubernetes"
 type: "project"
-project_lead: "munnerz" # TODO: AUTO-DETECTED — please verify
-slack_channels: # TODO: AUTO-DETECTED — please verify the channel(s) below
+
+# project_lead is not set because cert-manager has no single lead.
+# Decisions are made by the maintainers listed in maintainers.yaml.
+
+slack_channels:
   - name: "#cert-manager"
+    workspace: "kubernetes"
     link: "https://kubernetes.slack.com/messages/cert-manager"
     primary: true
+  - name: "#cert-manager-dev"
+    workspace: "kubernetes"
+    link: "https://kubernetes.slack.com/messages/cert-manager-dev"
   - name: "#cert-manager-aws-privateca-issuer"
+    workspace: "kubernetes"
+    link: "https://kubernetes.slack.com/archives/C02FEDR3FN2"
 
 maturity_log:
-  - phase: "graduated"
+  - phase: "sandbox"
     date: "2020-11-10T00:00:00Z"
-    issue: "https://github.com/cncf/toc/pull/770" # TODO: AUTO-DETECTED — please verify
+    issue: "https://github.com/cncf/sandbox/issues/265"
+  - phase: "incubating"
+    date: "2022-09-19T00:00:00Z"
+    issue: "https://github.com/cncf/toc/pull/786"
+  - phase: "graduated"
+    date: "2024-09-29T00:00:00Z"
+    issue: "https://github.com/cncf/toc/issues/1306"
 
 repositories:
-  - "https://github.com/cert-manager/cert-manager"
+  - url: "https://github.com/cert-manager/cert-manager"
+    primary: true
+  - url: "https://github.com/cert-manager/approver-policy"
+    tags: [subproject]
+  - url: "https://github.com/cert-manager/csi-driver"
+    tags: [subproject]
+  - url: "https://github.com/cert-manager/csi-driver-spiffe"
+    tags: [subproject]
+  - url: "https://github.com/cert-manager/istio-csr"
+    tags: [subproject]
+  - url: "https://github.com/cert-manager/trust-manager"
+    tags: [subproject]
+  - url: "https://github.com/cert-manager/community"
+    tags: [community]
+  - url: "https://github.com/cert-manager/website"
+    tags: [docs]
 
 website: "https://cert-manager.io/"
 
 artwork: "https://github.com/cncf/artwork/tree/main/projects/cert-manager"
 
-# TODO: Add ADOPTERS.md if your project tracks adopters
-# adopters:
-#   path: "https://github.com/cert-manager/cert-manager/blob/master/ADOPTERS.md"
+adopters:
+  path: "https://github.com/cert-manager/community/blob/main/USERS.md"
 
+package_managers:
+  docker:
+    - "quay.io/jetstack/cert-manager-acmesolver"
+    - "quay.io/jetstack/cert-manager-cainjector"
+    - "quay.io/jetstack/cert-manager-controller"
+    - "quay.io/jetstack/cert-manager-startupapicheck"
+    - "quay.io/jetstack/cert-manager-webhook"
+  helm:
+    - "oci://quay.io/jetstack/charts/cert-manager"
+    - "oci://quay.io/jetstack/charts/cert-manager-approver-policy"
+    - "oci://quay.io/jetstack/charts/cert-manager-csi-driver"
+    - "oci://quay.io/jetstack/charts/cert-manager-csi-driver-spiffe"
+    - "oci://quay.io/jetstack/charts/cert-manager-istio-csr"
+    - "oci://quay.io/jetstack/charts/trust-manager"
+  homebrew: "cmctl"
 
-# TODO: Add package manager identifiers if your project is distributed via registries
-# package_managers:
-#   docker: "cert-manager/cert-manager"
-
+# The landscape updater copies twitter, slack and youtube to the CNCF landscape.
 social:
   twitter: "https://twitter.com/CertManager"
+  bluesky: "https://bsky.app/profile/cert-manager.bsky.social"
+  mastodon: "https://infosec.exchange/@CertManager"
+  slack: "https://kubernetes.slack.com/messages/cert-manager"
+  youtube: "https://www.youtube.com/@cert-manager"
+
+mailing_lists:
+  - "cert-manager-dev@googlegroups.com"
+
+audits:
+  - date: "2024-03-18T00:00:00Z"
+    type: "security"
+    url: "https://cert-manager.io/docs/announcements/AdaLogics-2023-cert-manager-audit-report.pdf"
+  - date: "2025-02-14T00:00:00Z"
+    type: "fuzzing"
+    url: "https://cert-manager.io/docs/announcements/AdaLogics-2025-cert-manager-fuzzing-audit-report.pdf"
 
 security:
   policy:
-    path: "https://github.com/cert-manager/cert-manager/blob/master/SECURITY.md"
+    path: "https://github.com/cert-manager/community/blob/main/SECURITY.md"
+  threat_model:
+    path: "https://cert-manager.io/docs/devops-tips/threat-modelling/"
   contact:
+    email: "cert-manager-security@googlegroups.com"
     advisory_url: "https://github.com/cert-manager/cert-manager/security/advisories/new"
 
 governance:
   contributing:
     path: "https://github.com/cert-manager/cert-manager/blob/master/CONTRIBUTING.md"
+  contributor_guide:
+    path: "https://cert-manager.io/docs/contributing/"
   code_of_conduct:
     path: "https://github.com/cert-manager/cert-manager/blob/master/CODE_OF_CONDUCT.md"
+  governance_doc:
+    path: "https://github.com/cert-manager/community/blob/main/GOVERNANCE.md"
+  decision_making_process:
+    path: "https://github.com/cert-manager/community/blob/main/GOVERNANCE.md#maintainer-decision-making"
+  roles_and_teams:
+    path: "https://github.com/cert-manager/community/blob/main/GOVERNANCE.md"
+  contributor_ladder:
+    path: "https://github.com/cert-manager/community/blob/main/GOVERNANCE.md"
+  sub_project_list:
+    path: "https://cert-manager.io/docs/contributing/projects/"
+  comms_channels:
+    path: "https://cert-manager.io/docs/contributing/#slack"
+  community_calendar:
+    path: "https://zoom-lfx.platform.linuxfoundation.org/meetings/cert-manager?view=list"
+  maintainer_lifecycle:
+    onboarding_doc:
+      path: "https://github.com/cert-manager/community/blob/main/GOVERNANCE.md#becoming-a-maintainer"
+    offboarding_policy:
+      path: "https://github.com/cert-manager/community/blob/main/GOVERNANCE.md#removing-contributors"
 
 legal:
   license:
@@ -65,8 +141,9 @@ legal:
 documentation:
   readme:
     path: "https://github.com/cert-manager/cert-manager/blob/master/README.md"
+  api:
+    path: "https://cert-manager.io/docs/reference/api-docs/"
 
 landscape:
   category: "Provisioning"
   subcategory: "Security & Compliance"
-
